@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тестування</title>
+    <link rel="stylesheet" href="name.css" />
+    <style>
+        .test-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 350px; 
+            height: 400px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .test-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .test-card div {
+            padding: 20px;
+        }
+        .test-card h3 {
+            margin: 0;
+            font-size: 22px;
+            color: #333;
+        }
+        .test-card button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 15px; 
+        }
+        .test-card button:hover {
+            background-color: #45a049;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        .intro-heading {
+            text-align: center;
+            margin-top: 30px; 
+            margin-bottom: 10px;
+            padding: 10px 20px;
+        }
+        .intro-heading h2 {
+            font-size: 26px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .intro-heading p {
+            font-size: 18px;
+            color: #555;
+        }
+    </style>    
+</head>
+<body>
+    <header>
+        <div class="logo-container" onclick="window.location.href='index.html';">
+            <img src="C:/Users/Anna/Desktop/website/logo.png" alt="Логотип школи" class="logo" />
+        </div>
+        <h1>Тестування</h1>
+        <p>Контакти: 123-456-789 | info@school.com</p>
+    </header>
+
+    <nav>
+        <div class="nav-item">
+            <a href="index.html" class="active">Головна</a>
+            <div class="dropdown">
+                <a href="news.html">Новини</a>
+                <a href="events.html">Події</a>
+                <a href="tests.html">Тестування</a>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="schedule.html">Розклад</a>
+            <div class="dropdown">
+                <a href="5A.html">5-А</a>
+                <a href="5B.html">5-Б</a>
+                <a href="6A.html">6-A</a>
+                <a href="6B.html">6-Б</a>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="contact.html">Вчителі</a>
+            <div class="dropdown">
+                <a href="contact_inf.html">Контактна інформація</a>
+                <a href="general_information.html">Загальна інформація про вчителя</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="intro-heading">
+        <h2>Шановні майбутні першокласники, раді Вам повідомити про відкриття тестування до першого класу!</h2>
+        <p>Це важливий етап, який допоможе нам краще зрозуміти ваші здібності, рівень підготовки та індивідуальні потреби.</p>
+    </div>
+    
+    <div class="container">
+        <div class="test-card">
+            <img src="https://6x7.ru/images/arifmetika.png" alt="Арифметика" />
+            <div>
+                <h3>Арифметика</h3>
+                <button onclick="window.location.href='arithmetic_test.html';">Почати тестування</button>
+            </div>
+        </div>
+        <div class="test-card">
+            <img src="https://stendzp.com/image/cache/catalog/jgthjy,b574-1000x1000.jpg" alt="Алфавіт" />
+            <div>
+                <h3>Алфавіт</h3>
+                <button onclick="window.location.href='alphabet_test.html';">Почати тестування</button>
+            </div>
+        </div>
+        <div class="test-card">
+            <img src="https://img.wallpapic.com.ua/i1811-629-53/medium/kolori-veselki-sini-svitlo-zeleni-shpalery.jpg" alt="Кольори" />
+            <div>
+                <h3>Кольори</h3>
+                <button onclick="window.location.href='colors_test.html';">Почати тестування</button>
+            </div>
+        </div>
+        <div class="test-card">
+            <img src="https://th.bing.com/th/id/R.f05b4467b3c650963f32bd79937a310d?rik=iCgb4NpXmSIL%2bA&riu=http%3a%2f%2fcdn.goodhouse.com.ua%2fimages-png%2f14206%2f142061.png&ehk=q%2b0GiLr0k4oou49F55O8uyftrV%2b8Vo2nPfsl6gKM4mA%3d&risl=&pid=ImgRaw&r=0&sres=1&sresct=1" alt="Геометричні форми" />
+            <div>
+                <h3>Геометричні форми</h3>
+                <button onclick="window.location.href='shapes_test.html';">Почати тестування</button>
+            </div>
+        </div>
+        <div class="test-card">
+            <img src="https://anelok.in.ua/wp-content/uploads/2018/02/tyzhd-scaled.jpg" alt="Дні тижня" />
+            <div>
+                <h3>Дні тижня</h3>
+                <button onclick="window.location.href='days_of_week_test.html';">Почати тестування</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Директор школи: Матосова Алла Миколаївна | Контакти: alla_mykolaivna@school.com | Адреса: вул. Вознесенська, 13, 41400</p>
+    </footer>
+</body>
+</html>

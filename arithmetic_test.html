@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тестування - Арифметика</title>
+    <link rel="stylesheet" href="name.css" />
+</head>
+<body>
+
+<header>
+    <div class="logo-container" onclick="window.location.href='index.html';">
+        <img src="C:\Users\Anna\Desktop\website\logo.png" alt="Логотип школи" class="logo" />
+    </div>
+    <h1>Тестування з арифметики</h1>
+    <p>Контакти: 123-456-789 | info@school.com</p>
+</header>
+
+<nav>
+    <div class="nav-item">
+        <a href="index.html" class="active">Головна</a>
+        <div class="dropdown">
+            <a href="news.html">Новини</a>
+            <a href="events.html">Події</a>
+            <a href="tests.html" class="small_active">Тестування</a>
+        </div>
+    </div>
+    <div class="nav-item">
+        <a href="schedule.html">Розклад</a>
+        <div class="dropdown">
+            <a href="5A.html">5-А</a>
+            <a href="5B.html">5-Б</a>
+            <a href="6A.html">6-A</a>
+            <a href="6B.html">6-Б</a>
+        </div>
+    </div>
+    <div class="nav-item">
+        <a href="contact.html">Вчителі</a>
+        <div class="dropdown">
+            <a href="contact_inf.html">Контактна інформація</a>
+            <a href="general_information.html">Загальна інформація про вчителя</a>
+        </div>
+    </div>
+</nav>
+
+<div class="question-container" id="question-container">
+    <form id="quiz-form">
+        <div class="question" id="question">Скільки буде 2 + 2?</div>
+        <div class="error-message" id="error-message" style="display: none; color: red; font-size: 14px; margin-bottom: 10px;">
+            Будь ласка, виберіть відповідь!
+        </div>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="button-container">
+            <button type="button" id="previous-button" onclick="previousQuestion()" style="display: none;">Попереднє питання</button>
+            <button type="button" id="next-button" onclick="checkAnswer()">Наступне питання</button>
+            <button type="button" onclick="window.location.href='tests.html';" style="padding: 10px 20px; margin-top: 10px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">Повернутись до тестів</button>
+        </div>
+    </form>
+</div>
+
+
+<div class="results" id="results">
+    <p>Тест завершено! Ваш результат: <span id="score"></span></p>
+    <button onclick="window.location.href='alphabet_test.html';" style="padding: 12px 24px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">Перейти до наступного тесту</button>
+    <button onclick="window.location.href='index.html';" style="padding: 12px 24px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">Повернутись на головну</button>
+
+</div>
+
+<footer>
+    <p>Директор школи: Матосова Алла Миколаївна | Контакти: alla_mykolaivna@school.com | Адреса: вул. Вознесенська, 13, 41400</p>
+</footer>
+<script>
+    let currentQuestionIndex = 0;
+    let selectedAnswers = [];
+    const questions = [
+        { question: "Скільки буде 2 + 2?", answers: ["3", "4", "5"], correctAnswer: "4" },
+        { question: "Скільки буде 5 + 7?", answers: ["10", "11", "12"], correctAnswer: "12" },
+        { question: "Скільки буде 10 - 3?", answers: ["6", "7", "8"], correctAnswer: "7" },
+        { question: "Скільки буде 8 + 6?", answers: ["14", "13", "15"], correctAnswer: "14" },
+        { question: "Скільки буде 15 - 4?", answers: ["11", "10", "12"], correctAnswer: "11" }
+    ];
+    let score = 0;
+
+    function showQuestion() {
+        const currentQuestion = questions[currentQuestionIndex];
+        document.getElementById('question').textContent = currentQuestion.question;
+        const answersContainer = document.getElementById('answers');
+        answersContainer.innerHTML = '';
+
+        currentQuestion.answers.forEach((answer, index) => {
+            const answerId = `answer${index + 1}`;
+            const inputElement = document.createElement('input');
+            inputElement.type = 'radio';
+            inputElement.id = answerId;
+            inputElement.name = 'answer';
+            inputElement.value = answer;
+
+            const labelElement = document.createElement('label');
+            labelElement.setAttribute('for', answerId);
+            labelElement.textContent = answer;
+
+            answersContainer.appendChild(inputElement);
+            answersContainer.appendChild(labelElement);
+            answersContainer.appendChild(document.createElement('br'));
+
+            if (selectedAnswers[currentQuestionIndex] === answer) {
+                inputElement.checked = true;
+            }
+        });
+
+        document.getElementById("previous-button").style.display = currentQuestionIndex === 0 ? "none" : "inline-block";
+    }
+
+    function checkAnswer() {
+        const currentQuestion = questions[currentQuestionIndex];
+        const selectedAnswer = document.querySelector('input[name="answer"]:checked');
+        const errorMessage = document.getElementById('error-message'); 
+
+        if (!selectedAnswer) {
+            errorMessage.style.display = 'block'; 
+            return;
+        }
+
+        errorMessage.style.display = 'none';
+
+        if (selectedAnswer.value === currentQuestion.correctAnswer) {
+            score++;
+        }
+
+        selectedAnswers[currentQuestionIndex] = selectedAnswer.value;
+
+        if (currentQuestionIndex < questions.length - 1) {
+            currentQuestionIndex++;
+            showQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+
+    function previousQuestion() {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            showQuestion();
+        }
+    }
+
+    function showResults() {
+        document.getElementById("question-container").style.display = "none";
+        document.getElementById("results").style.display = "block";
+        document.getElementById("score").textContent = `${score} з ${questions.length}`;
+    }
+
+    showQuestion();
+</script>
+</body>
+</html>

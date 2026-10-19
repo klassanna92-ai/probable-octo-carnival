@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма-заява на вступ до школи</title>
+    <link rel="stylesheet" href="name.css">
+</head>
+<body>
+    <header>
+        <h1>Форма-заява батьків на вступ дитини до школи</h1>
+    </header>
+    <div class="container form">
+        <form id="application-form">
+            <h2>Дані про дитину</h2>
+            <label for="child-surname">Прізвище дитини:</label>
+            <input type="text" id="child-surname" name="child_surname" required>
+
+            <label for="child-name">Ім'я дитини:</label>
+            <input type="text" id="child-name" name="child_name" required>
+
+            <label for="child-middle-name">По-батькові дитини:</label>
+            <input type="text" id="child-middle-name" name="child_middle_name" required>
+
+            <label for="child-dob">Дата народження:</label>
+            <input type="date" id="child-dob" name="child_dob" required>
+
+            <label>Стать:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="child_gender" value="male" required> Хлопчик</label>
+                <label><input type="radio" name="child_gender" value="female" required> Дівчинка</label>
+            </div>
+
+            <h2>Дані про батьків</h2>
+            <label>Оберіть стать одного із представників дитини:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="parent_type" value="mother" required> Мати</label>
+                <label><input type="radio" name="parent_type" value="father" required> Батько</label>
+            </div>
+
+            <label for="parent-surname">Прізвище:</label>
+            <input type="text" id="parent-surname" name="parent_surname" required>
+
+            <label for="parent-name">Ім'я:</label>
+            <input type="text" id="parent-name" name="parent_name" required>
+
+            <label for="parent-middle-name">По-батькові:</label>
+            <input type="text" id="parent-middle-name" name="parent_middle_name" required>
+
+            <label for="parent-phone">Номер телефону:</label>
+            <input type="tel" id="parent-phone" name="parent_phone" placeholder="+380123456789" pattern="\+\d{12}" title="Номер телефону має містити тільки + та 12 цифр" required>
+
+            <label for="parent-email">Електронна пошта:</label>
+            <input type="email" id="parent-email" name="parent_email" required>
+
+            <h2>Адреса проживання</h2>
+            <label for="address">Адреса:</label>
+            <textarea id="address" name="address" required></textarea>
+
+            <h2>Додаткова інформація</h2>
+            <label for="additional-info">Інше (за бажанням):</label>
+            <textarea id="additional-info" name="additional_info"></textarea>
+
+            <button type="submit">Надіслати заяву</button>
+            <button type="button" class="secondary-button" onclick="window.location.href='index.html';">Повернутись на головну</button>
+        </form>
+    </div>
+
+    <div class="overlay" id="overlay" style="display: none;"></div>
+    <div class="popup" id="popup" style="display: none;">
+        <h3>Заявка успішно надіслана!</h3>
+        <p>Очікуйте на зворотній зв'язок!</p>
+        <button onclick="closePopup()">Закрити</button>
+    </div>
+
+    <script src="form.js"></script>
+</body>
+</html>

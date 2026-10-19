@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Глухівська ЗОШ №1</title>
+    <link rel="stylesheet" href="name.css" />
+    <style>
+        .slider {
+            position: relative;
+            max-width: 800px;
+            margin: 30px auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            transition: opacity 0.5s;
+        }
+
+        .slide img {
+            width: 100%;
+            display: block;
+        }
+
+        .navigation {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+        }
+
+        .navigation button {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            padding: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .navigation button:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .indicators {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .indicator.active {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .content {
+            height: 500px; 
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container" onclick="window.location.href='index.html';">
+            <img src="C:\Users\Anna\Desktop\website\logo.png" alt="Логотип школи" class="logo" />
+        </div>
+        <h1>Сайт школи</h1>
+        <p>Контакти: 123-456-789 | info@school.com</p>
+    </header>
+    <nav>
+        <div class="nav-item">
+            <a href="index.html" class="active">Головна</a>
+            <div class="dropdown">
+                <a href="news.html">Новини</a>
+                <a href="events.html">Події</a>
+                <a href="tests.html">Тестування</a>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="schedule.html">Розклад</a>
+            <div class="dropdown">
+                <a href="5A.html">5-А</a>
+                <a href="5B.html">5-Б</a>
+                <a href="6A.html">6-A</a>
+                <a href="6B.html">6-Б</a>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="contact.html">Вчителі</a>
+            <div class="dropdown">
+                <a href="contact_inf.html">Контактна інформація</a>
+                <a href="general_information.html">Загальна інформація про вчителя</a>
+            </div>
+        </div>
+    </nav>
+    <div class="container clearfix">
+        <div class="image">
+            <img src="https://th.bing.com/th/id/R.d9aba9364883137e499def8c715a45fe?rik=YEstWnVWTNcItA&riu=http%3a%2f%2f1school.glukhiv-osvita.gov.ua%2fmedia%2fwidgetkit%2f26952071_937040209797529_4037803709790376832_o-5f7e49d903f7f1b5fbaa9587f2ce1ae6.jpg&ehk=aRghQROtgKDj8D%2bPbcytGZ7U0wk7JyznVrjdEiB4B3I%3d&risl=&pid=ImgRaw&r=0" alt="Школа" />
+            <p>Глухівська ЗОШ №1</p>
+        </div>
+        <div class="content" id="scroll-container">
+            <h2>Сайт Глухівської ЗОШ №1</h2>
+            <p>Глухівська загальноосвітня школа І-ІІІ ступенів №1 — освітній заклад, що надає знання, розвиває таланти та формує особистості майбутнього.</p>
+            <p>Наша школа вже багато років є осередком інноваційного підходу до навчання, що спрямований на розвиток як академічних, так і творчих здібностей учнів. Основними напрямками діяльності закладу є надання якісної загальноосвітньої підготовки, підвищення інтересу до науки та розкриття талантів дітей. Викладачі школи використовують сучасні методики навчання, інтегруючи в програму новітні технології, що дозволяє підвищити ефективність і якість освіти.</p>
+            <p>Ми пишаємося своєю командою педагогів, які не лише передають знання, а й виховують в учнях лідерські якості, соціальну відповідальність і навички критичного мислення. Педагогічний колектив активно залучає дітей до проєктної діяльності, що дозволяє їм здобувати практичні навички у сферах науки, мистецтва, спорту та громадської роботи.</p>
+            <p>Школа також створює сприятливе середовище для розвитку творчих здібностей учнів. Вихованці закладу мають можливість займатися в різноманітних гуртках і студіях, де вони розвивають свої таланти в музиці, танцях, живописі, літературі та театральному мистецтві. Спортивні секції допомагають зміцнювати фізичне здоров'я та сприяють командній роботі, а участь у змаганнях дозволяє учням демонструвати свої досягнення на міському, обласному та всеукраїнському рівнях.</p>
+        </div>
+    </div>
+    <div class="container">
+        <h2 style="color: red; text-align: center;">Увага! Розпочато набір першокласників на 2025 рік</h2>
+        <div style="text-align: center; margin-top: 10px;">
+            <button style="background-color: #3e8e41; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;" onclick="window.location.href='form.html';">Подати заявку</button>
+        </div>
+    </div>
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 20px;">Життя нашої школи</h2>
+        <div class="slider">
+            <div class="slides">
+                <div class="slide"><img src="https://gazetahm.org/system/posts/covers/000/001/112/original/shkola-zastavka2.png?1596179724" alt="Слайд 1" /></div>
+                <div class="slide"><img src="https://th.bing.com/th/id/OIP.7S-sggq6fICudwzx2_gAIQHaFj?rs=1&pid=ImgDetMain" alt="Слайд 2" /></div>
+                <div class="slide"><img src="https://s.06267.com.ua/s/164/section/newsInText/upload/images/news/intext/000/051/801/f510e33b-5785-41a0-a01e-fedf8c6eede4_5e52d8670ab82.jpeg" alt="Слайд 3" /></div>
+                <div class="slide"><img src="https://ye.ua/images/news/_Pershist_oblasti_z_futbolu_vidterminuvali_Yaki_zh_komandi_gratimut_1_2021_05_04_10_27_17.jpeg" alt="Слайд 4" /></div>
+            </div>
+            <div class="navigation">
+                <button id="prev">&#10094;</button>
+                <button id="next">&#10095;</button>
+            </div>
+            <div class="indicators"></div>
+        </div>
+        <div class="event-card">
+            <img src="https://chelmetar.ru/800/600/https/gorodok-tlt.ru/upload/iblock/718/2.jpeg" alt="Гра в волейбол" />
+            <div class="text">
+                <h2>Перше місце у грі волейбол. 6-А найкращі!</h2>
+                <p>7 листопада 2024 року в нашій школі відбулася захоплюююча гра в волейбол серед учнів 6-х класів різних шкіл. Команда 6-А класу показала чудову командну гру та зайняла перше місце в цьому захоплюючому змаганні!</p>
+                <p>Це була справжня командна перемога, яка продемонструвала високий рівень фізичної підготовки наших учнів. Вітаємо команду 6-А класу і бажаємо подальших перемог!</p>
+            </div>
+        </div>
+        <div class="event-card">
+            <img src="https://pic.sport.ua/images/news/0/16/140/orig_668175.jpg" alt="Чемпіонат з плавання" />
+            <div class="text">
+                <h2>Призові місця на українському чемпіонаті з плавання!</h2>
+                <p>Наші учні показали відмінні результати на останньому українському чемпіонаті з плавання, що відбувся в Києві 5 листопада 2024 року. Вони продемонстрували не тільки чудову техніку плавання, а й неймовірну силу волі та командний дух.</p>
+                <p>Завдяки невтомній праці, учні нашої школи здобули кілька призових місць на змаганнях, що стало великим досягненням для нашого навчального закладу. Вітаємо наших плавців за їхні досягнення і бажаємо нових перемог у майбутньому!</p>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>Директор школи: Матосова Алла Миколаївна | Контакти: alla_mykolaivna@school.com | Адреса: вул. Вознесенська, 13, 41400</p>
+    </footer>
+    <script>
+        if (confirm("Цей сайт хоче використовувати локальне сховище для збереження даних. Бажаєте продовжити?")) {
+    
+            const checkScrollEnd = () => {
+                const scrollContainer = document.getElementById('scroll-container');
+                const scrollTop = scrollContainer.scrollTop;
+                const scrollHeight = scrollContainer.scrollHeight;
+                const clientHeight = scrollContainer.clientHeight;
+    
+                if (scrollTop + clientHeight === scrollHeight) {
+                    localStorage.removeItem('scrollPosition');
+                    
+                } else {
+                    localStorage.setItem('scrollPosition', scrollTop);
+                }
+            };
+
+            document.getElementById('scroll-container').addEventListener('scroll', checkScrollEnd);
+    
+            window.onbeforeunload = () => {
+                const scrollContainer = document.getElementById('scroll-container');
+                const scrollTop = scrollContainer.scrollTop;
+                const scrollHeight = scrollContainer.scrollHeight;
+                const clientHeight = scrollContainer.clientHeight;
+    
+                if (scrollTop + clientHeight !== scrollHeight) {
+                    localStorage.setItem('scrollPosition', scrollTop);
+                }
+            };
+
+            window.onload = () => {
+                const scrollPosition = localStorage.getItem('scrollPosition');
+                if (scrollPosition) {
+                    document.getElementById('scroll-container').scrollTop = scrollPosition;
+                }
+            };
+                } else {
+                    console.log("Локальне сховище не буде використано.");
+                }
+    
+        const slides = document.querySelector('.slides');
+        const slide = document.querySelectorAll('.slide');
+        const prev = document.getElementById('prev');
+        const next = document.getElementById('next');
+        const indicatorsContainer = document.querySelector('.indicators');
+        
+        let index = 0;
+    
+        slide.forEach((_, i) => {
+            const indicator = document.createElement('div');
+            indicator.classList.add('indicator');
+            if (i === 0) indicator.classList.add('active');
+            indicator.addEventListener('click', () => goToSlide(i));
+            indicatorsContainer.appendChild(indicator);
+        });
+    
+        function goToSlide(i) {
+            index = i;
+            updateSlider();
+        }
+    
+        function updateSlider() {
+            slides.style.transform = `translateX(-${index * 100}%)`;
+            document.querySelectorAll('.indicator').forEach((indicator, i) => {
+                indicator.classList.toggle('active', i === index);
+            });
+        }
+    
+        prev.addEventListener('click', () => {
+            index = (index === 0) ? slide.length - 1 : index - 1;
+            updateSlider();
+        });
+    
+        next.addEventListener('click', () => {
+            index = (index === slide.length - 1) ? 0 : index + 1;
+            updateSlider();
+        });
+    </script>
+      
+</body>
+</html>
+
+
