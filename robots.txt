@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://klassanna92-ai.github.io/probable-octo-carnival/sitemap.xml
